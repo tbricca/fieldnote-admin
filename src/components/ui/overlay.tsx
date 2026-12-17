@@ -89,10 +89,11 @@ export function ConfirmDialog({
       description={body}
       footer={
         <>
-          <Button onClick={onClose} variant="secondary">
+          {/* Destructive confirms focus Cancel, so Enter can't delete by accident. */}
+          <Button onClick={onClose} variant="secondary" data-autofocus={tone === "danger" ? true : undefined}>
             Cancel
           </Button>
-          <Button onClick={onConfirm} variant={tone === "danger" ? "danger" : "primary"} loading={pending} disabled={confirmDisabled} data-autofocus>
+          <Button onClick={onConfirm} variant={tone === "danger" ? "danger" : "primary"} loading={pending} disabled={confirmDisabled} data-autofocus={tone === "danger" ? undefined : true}>
             {confirmLabel}
           </Button>
         </>
