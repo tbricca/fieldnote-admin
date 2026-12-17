@@ -8,10 +8,26 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+# Fieldnote Ops: agent notes
 
-## Next.js upgrade reminders
+Read `README.md` for what the app does and `.builder/rules/admin.mdc` for the rules every change must follow.
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+## Where things live
 
-<!-- END:nextjs-agent-upgrade -->
+- `src/app/**/page.tsx`: thin server pages; each wraps a client view in `<Suspense>`.
+- `src/features/<area>/`: one folder per section (home, orders, returns, products, inventory, customers, content).
+- `src/components/ui/`: the shared kit (primitives, table, overlay, toast, kpi, charts). Reuse before adding.
+- `src/components/shell/`: sidebar, header, ⌘K palette, alerts drawer.
+- `src/lib/contracts/`: types, seed, store and services. `contracts.test.ts` guards the data.
+- `src/lib/hooks/`: `useQuery` (refetches when the mock store changes), `useUrlState`, `useNow`, `useMounted`.
+
+## Adding a screen
+
+1. Add the service function in `src/lib/contracts` (mock branch + `TODO(backend)`), with a test if it derives numbers shown elsewhere.
+2. Build the view in `src/features/<area>/` with loading, empty and error states.
+3. Add `src/app/<route>/page.tsx` wrapping the view in `<Suspense fallback={<PageFallback />}>`.
+4. Add it to `NAV` in `src/components/shell/AppShell.tsx` only once it works.
+
+## Demo data
+
+The seed's story beats (Cascade nearly sold out while promoted, Nightfall sold out, Trail Week Sale still published, SLA misses, out-of-window returns) are listed at the top of `seed.ts`. Keep them, or update the README if you change them.

@@ -1,26 +1,99 @@
 @import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/inter";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /*
+   * Fieldnote design tokens. Copied from the storefront's
+   * src/app/globals.css (hgillispie/Fieldnote), which is the source of truth.
+   * Change tokens there first, then copy the change here and into
+   * fieldnote-storybook so all three apps stay in step.
+   *
+   * Only difference from the storefront: fonts come from @fontsource
+   * packages instead of next/font/google.
+   */
+  --fn-color-primary: #1b3a2f;
+  --fn-color-accent: #d4622a;
+  --fn-color-sand: #e8dfd2;
+  --fn-color-ink: #14161a;
+  --fn-color-slate: #5c6670;
+  --fn-color-surface: #ffffff;
+  --fn-color-surface-alt: #f7f5f1;
+  --fn-color-success: #2f6b4f;
+  --fn-color-warning: #b8791c;
+  --fn-color-danger: #a6342b;
+
+  --fn-font-display: "Instrument Sans Variable", system-ui, sans-serif;
+  --fn-font-body: "Inter Variable", system-ui, sans-serif;
+
+  --fn-radius-sm: 4px;
+  --fn-radius-md: 8px;
+  --fn-radius-lg: 16px;
+
+  --fn-text-xs: 12px;
+  --fn-text-sm: 14px;
+  --fn-text-base: 16px;
+  --fn-text-lg: 18px;
+  --fn-text-xl: 24px;
+  --fn-text-2xl: 32px;
+  --fn-text-3xl: 44px;
+  --fn-text-4xl: 56px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--fn-color-primary);
+  --color-accent: var(--fn-color-accent);
+  --color-sand: var(--fn-color-sand);
+  --color-ink: var(--fn-color-ink);
+  --color-slate: var(--fn-color-slate);
+  --color-surface: var(--fn-color-surface);
+  --color-surface-alt: var(--fn-color-surface-alt);
+  --color-success: var(--fn-color-success);
+  --color-warning: var(--fn-color-warning);
+  --color-danger: var(--fn-color-danger);
+
+  --font-display: var(--fn-font-display);
+  --font-body: var(--fn-font-body);
+
+  --radius-sm: var(--fn-radius-sm);
+  --radius-md: var(--fn-radius-md);
+  --radius-lg: var(--fn-radius-lg);
+
+  --text-xs: var(--fn-text-xs);
+  --text-sm: var(--fn-text-sm);
+  --text-base: var(--fn-text-base);
+  --text-lg: var(--fn-text-lg);
+  --text-xl: var(--fn-text-xl);
+  --text-2xl: var(--fn-text-2xl);
+  --text-3xl: var(--fn-text-3xl);
+  --text-4xl: var(--fn-text-4xl);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Tailwind v4 defaults borders to currentColor; Fieldnote hairlines are ink at 10%. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: color-mix(in srgb, var(--fn-color-ink) 10%, transparent);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fn-color-surface-alt);
+  color: var(--fn-color-ink);
+  font-family: var(--fn-font-body);
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+/* Hairlines use ink at low alpha so they sit on both surfaces. */
+@utility border-line {
+  border-color: color-mix(in srgb, var(--fn-color-ink) 10%, transparent);
+}
+@utility bg-line {
+  background-color: color-mix(in srgb, var(--fn-color-ink) 10%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fn-color-accent);
+  outline-offset: 2px;
 }

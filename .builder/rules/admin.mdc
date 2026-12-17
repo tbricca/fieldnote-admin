@@ -1,0 +1,19 @@
+---
+description: Rules for the Fieldnote ops admin. Read before changing any screen, component or service.
+globs: src/**
+alwaysApply: true
+---
+
+# Fieldnote admin rules
+
+The admin is an e-commerce ops console shown on live customer demos.
+
+- Everything on screen must work when clicked. Never add "Soon" or placeholder nav items or pages; hide what isn't built.
+- All data goes through the typed services in `src/lib/contracts` (USE_MOCKS flag + TODO(backend) comments). Components never import the seed or the store directly.
+- All mock data comes from the ONE deterministic seed in `src/lib/contracts/seed.ts` so numbers agree across screens. Never create a second mock dataset. Dates are relative to now, never hard-coded.
+- Use the `--fn-*` tokens (Tailwind classes like `bg-primary`, `text-slate`, `rounded-lg`) and the components in `src/components/ui` (Button, Card, StatusPill, Table, Dialog, Drawer, KpiTile, charts). No new colors, radii or one-off button styles. Status colors are reserved for status.
+- Every table/page has loading, empty and error states. Destructive actions need a confirm step; prefer an Undo toast where the action can be reversed.
+- Filters, tabs, sort and pagination live in the URL (`useUrlState`) so any view can be linked.
+- Client components that read the URL must render under `<Suspense>` (every `app/**/page.tsx` already wraps its view). Don't call `Date.now()` or `new Date()` during render; use `useNow()`.
+- Keep `npm run typecheck`, `npm run lint`, `npm run test` and `npm run build` green.
+- If the fieldnote-storybook repo is attached: when you add or change a component in `src/components/ui`, add or update its story there too.
