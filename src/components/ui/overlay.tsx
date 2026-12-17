@@ -20,7 +20,10 @@ function useFocusOnOpen(open: boolean) {
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    const el = ref.current?.querySelector<HTMLElement>("[data-autofocus], input, select, textarea, button:not([aria-label='Close'])");
+    // Prefer the element marked data-autofocus (e.g. the confirm button), then the first field or button.
+    const el =
+      ref.current?.querySelector<HTMLElement>("[data-autofocus]") ??
+      ref.current?.querySelector<HTMLElement>("input, select, textarea, button:not([aria-label='Close'])");
     el?.focus();
     return () => previous?.focus?.();
   }, [open]);
